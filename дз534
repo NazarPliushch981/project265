@@ -1,0 +1,174 @@
+#include <iostream>
+using namespace std;
+
+// обчислення степеня числа
+double power(double base, int exponent) {
+    double result = 1;
+    for (int i = 0; i < exponent; i++) {
+        result *= base;
+    }
+    return result;
+}
+
+int main() {
+    double base;
+    int exp;
+    cout << "Введіть основу і показник степеня: ";
+    cin >> base >> exp;
+    cout << base << "^" << exp << " = " << power(base, exp) << endl;
+    return 0;
+}
+
+#include <iostream>
+using namespace std;
+
+int sumInRange(int a, int b) {
+    int sum = 0;
+    if (a > b) swap(a, b);
+    for (int i = a; i <= b; i++) sum += i;
+    return sum;
+}
+
+int main() {
+    int a, b;
+    cout << "Введіть два числа: ";
+    cin >> a >> b;
+    cout << "Сума чисел у діапазоні = " << sumInRange(a, b) << endl;
+    return 0;
+}
+
+#include <iostream>
+using namespace std;
+
+bool isPerfect(int n) {
+    int sum = 0;
+    for (int i = 1; i < n; i++) if (n % i == 0) sum += i;
+    return sum == n;
+}
+
+int main() {
+    int a, b;
+    cout << "Введіть діапазон (a b): ";
+    cin >> a >> b;
+    cout << "Досконалі числа: ";
+    for (int i = a; i <= b; i++) {
+        if (isPerfect(i)) cout << i << " ";
+    }
+    cout << endl;
+    return 0;
+}
+
+#include <iostream>
+using namespace std;
+
+void showCard(string value, string suit) {
+    cout << "Карта: " << value << " " << suit << endl;
+}
+
+int main() {
+    string value, suit;
+    cout << "Введіть значення карти (наприклад: Туз, Король, 10): ";
+    cin >> value;
+    cout << "Введіть масть (Піки, Черви, Трефи, Бубни): ";
+    cin >> suit;
+    showCard(value, suit);
+    return 0;
+}
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+bool isLuckyNumber(int number) {
+    string s = to_string(number);
+    if (s.size() != 6) return false;
+    int sum1 = (s[0]-'0') + (s[1]-'0') + (s[2]-'0');
+    int sum2 = (s[3]-'0') + (s[4]-'0') + (s[5]-'0');
+    return sum1 == sum2;
+}
+
+int main() {
+    int num;
+    cout << "Введіть  число: ";
+    cin >> num;
+    if (isLuckyNumber(num)) cout << "Це щасливе число!" << endl;
+    else cout << "Це не щасливе число." << endl;
+    return 0;
+}
+
+#include <iostream>
+#include <vector>
+using namespace std;
+
+int linearSearch(vector<int> arr, int key) {
+    for (int i = 0; i < arr.size(); i++) {
+        if (arr[i] == key) return i;
+    }
+    return -1;
+}
+
+int main() {
+    int n, key;
+    cout << "Введіть кількість елементів : ";
+    cin >> n;
+    vector<int> arr(n);
+    cout << "Введіть елементи: ";
+    for (int i = 0; i < n; i++) cin >> arr[i];
+    cout << "Введіть ключ для пошуку: ";
+    cin >> key;
+
+    int pos = linearSearch(arr, key);
+    if (pos != -1) cout << "Знайдено на позиції: " << pos << endl;
+    else cout << "Елемент не знайдено." << endl;
+    return 0;
+}
+
+#include <iostream>
+#include <vector>
+using namespace std;
+
+int binarySearch(vector<int> arr, int key) {
+    int left = 0, right = arr.size() - 1;
+    while (left <= right) {
+        int mid = (left + right) / 2;
+        if (arr[mid] == key) return mid;
+        else if (arr[mid] < key) left = mid + 1;
+        else right = mid - 1;
+    }
+    return -1;
+}
+
+int main() {
+    int n, key;
+    cout << "Введіть кількість елементів : ";
+    cin >> n;
+    vector<int> arr(n);
+    cout << "Введіть елементи: ";
+    for (int i = 0; i < n; i++) cin >> arr[i];
+    cout << "Введіть ключ для пошуку: ";
+    cin >> key;
+
+    int pos = binarySearch(arr, key);
+    if (pos != -1) cout << "Знайдено на позиції: " << pos << endl;
+    else cout << "Не знайдено." << endl;
+    return 0;
+}
+
+#include <iostream>
+using namespace std;
+
+int binaryToDecimal(string binary) {
+    int result = 0;
+    for (char bit : binary) {
+        result = result * 2 + (bit - '0');
+    }
+    return result;
+}
+
+int main() {
+    string bin;
+    cout << "Введіть двійкове число: ";
+    cin >> bin;
+    cout << "У десятковій системі: " << binaryToDecimal(bin) << endl;
+    return 0;
+}
